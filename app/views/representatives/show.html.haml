@@ -1,0 +1,28 @@
+%div
+    .container.mt-5
+        .row
+            %nav.navbar.navbar-inverse
+            .container-fluid
+                .navbar-header
+                %a.navbar-brand{ href: '/' } ActionMap
+                %ul.nav.navbar-nav
+                %li.active
+                    %a{ href: '/' } National Map
+                %li
+                    %a{ href: '/representatives' } Representative Search
+                %li
+                    %a{ href: '/campaign_finances' } Campaign Finances Search
+            .col-md-4.offset-md-4.text-center
+                %h1.mb-4= @representative.name
+                %img.img-fluid.profile-photo{ src: @representative.photo, alt: @representative.name }
+                %h2.mt-3= @representative.political_party
+                %hr
+                %dl.row.mt-4
+                    %dt.col-sm-3.text-md-right Office:
+                    %dd.col-sm-9= @representative.title
+                %dl.row
+                    %dt.col-sm-3.text-md-right OCD ID:
+                    %dd.col-sm-9= @representative.ocdid
+                %dl.row
+                    %dt.col-sm-3.text-md-right Address:
+                    %dd.col-sm-9= @representative.contact_address

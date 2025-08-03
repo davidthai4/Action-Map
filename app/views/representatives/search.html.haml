@@ -1,0 +1,32 @@
+.container-fluid
+    .row
+        %nav.navbar.navbar-inverse
+        .container-fluid
+            .navbar-header
+            %a.navbar-brand{ href: '/' } ActionMap
+            %ul.nav.navbar-nav
+            %li.active
+                %a{ href: '/' } National Map
+            %li
+                %a{ href: '/representatives' } Representative Search
+            %li
+                %a{ href: '/campaign_finances' } Campaign Finances Search
+        .col-md-8.offset-md-2
+            .table-responsive-md.pt-5
+                %table.table.table-striped.table-hover#events
+                    %caption Table of Representatives
+                    %thead.thead-dark
+                        %tr
+                            %th Name
+                            %th Office
+                            %th Links
+                    %tbody
+                        - @representatives.each_with_index do |rep, _index|
+                            %tr
+                                %td= link_to rep.name, rep
+                                %td= rep.title
+                                %td
+                                    = link_to representative_news_items_path(rep.id),
+                                    id: "#{rep.name}_news", class: 'btn btn-primary' do
+                                        %i.fas.fa-newspaper
+                                        News Articles

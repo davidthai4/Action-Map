@@ -1,0 +1,71 @@
+.container-fluid
+    .row
+        %nav.navbar.navbar-inverse
+        .container-fluid
+            .navbar-header
+            %a.navbar-brand{ href: '/' } ActionMap
+            %ul.nav.navbar-nav
+            %li.active
+                %a{ href: '/' } National Map
+            %li
+                %a{ href: '/representatives' } Representative Search
+            %li
+                %a{ href: '/campaign_finances' } Campaign Finances Search
+        .col-md-8.offset-md-2
+            %h1.text-center Campaign Finances Search
+            = form_with(url: search_campaign_finances_path, method: :get, class: 'mt-4') do |form|
+                .form-group
+                    %label{ for: 'cycle' } Cycle:
+                    = form.select :cycle, options_for_select((2010..2020).step(2)),
+                                 { prompt: 'Select a cycle' }, class: 'form-control'
+
+                .form-group
+                    %label{ for: 'category' } Category:
+                    = form.select :category, class: 'form-control' do
+                        %option{ value: '', disabled: true, selected: true } Select a category
+                        %option{ value: 'candidate-loan' } Candidate Loan
+                        %option{ value: 'contribution-total' } Contribution Total
+                        %option{ value: 'debts-owed' } Debts Owed
+                        %option{ value: 'disbursements-total' } Disbursements Total
+                        %option{ value: 'end-cash' } End Cash
+                        %option{ value: 'individual-total' } Individual Total
+                        %option{ value: 'pac-total' } PAC Total
+                        %option{ value: 'receipts-total' } Receipts Total
+                        %option{ value: 'refund-total' } Refund Total
+
+                .form-group
+                    = form.submit 'Search', class: 'btn btn-primary'
+            - if @candidates
+                %h2.text-center Top 20 Candidates for the #{params[:cycle]} Cycle
+                %h2.text-center by #{params[:category].split('-').map(&:capitalize).join(' ')}
+                %table.table.table-striped.table-hover
+                    %thead.thead-dark
+                        %tr
+                            %th Name
+                            %th Party
+                            %th State
+                            %th= params[:category].split('-').map(&:capitalize).join(' ')
+                    %tbody
+                        - @candidates.each do |candidate|
+                            %tr
+                                %td= candidate['name']
+                                %td= candidate['party']
+                                %td= candidate['state']&.split('/')&.last&.chomp('.json') || 'N/A'
+                                - if params[:category] == 'candidate-loan'
+                                    %td= candidate['candidate_loans']
+                                - if params[:category] == 'contribution-total'
+                                    %td= candidate['total_contributions']
+                                - if params[:category] == 'debts-owed'
+                                    %td= candidate['debts_owed']
+                                - if params[:category] == 'disbursements-total'
+                                    %td= candidate['total_disbursements']
+                                - if params[:category] == 'end-cash'
+                                    %td= candidate['end_cash']
+                                - if params[:category] == 'individual-total'
+                                    %td= candidate['total_from_individuals']
+                                - if params[:category] == 'pac-total'
+                                    %td= candidate['total_from_pacs']
+                                - if params[:category] == 'receipts-total'
+                                    %td= candidate['total_receipts']
+                                - if params[:category] == 'refund-total'
+                                    %td= candidate['total_refunds']
